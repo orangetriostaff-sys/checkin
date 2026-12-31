@@ -129,16 +129,16 @@ button:disabled{cursor:default;opacity:.55}
 .room>svg{display:block;width:100%;user-select:none;-webkit-user-select:none}
 .room text{font:900 12.5px "Zen Maru Gothic",sans-serif;fill:var(--deep)}
 #tc{cursor:grab;touch-action:none}
-#tc .life{transform-box:fill-box;transform-origin:50% 100%;animation:life 2.2s ease-in-out infinite}
+.life{transform-box:fill-box;transform-origin:50% 100%;animation:life 2.2s ease-in-out infinite}
 @keyframes life{50%{transform:scale(1.025,.965)}}
-#tc .lids{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}
+.lids{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
-#tc .act{transform-box:fill-box;transform-origin:50% 100%}
-#tc .jump{animation:jump .7s cubic-bezier(.3,0,.5,1)}
+.act{transform-box:fill-box;transform-origin:50% 100%}
+.jump{animation:jump .7s cubic-bezier(.3,0,.5,1)}
 @keyframes jump{15%{transform:scale(1.12,.8)}45%{transform:translateY(-46px) scale(.93,1.08)}78%{transform:scale(1.1,.86)}}
-#tc .sway{animation:sway .8s ease-in-out}
+.sway{animation:sway .8s ease-in-out}
 @keyframes sway{25%{transform:rotate(-11deg)}60%{transform:rotate(10deg)}}
-#tc .bounce{animation:bounce .8s ease-in-out}
+.bounce{animation:bounce .8s ease-in-out}
 @keyframes bounce{20%,60%{transform:translateY(-18px)}40%,80%{transform:scale(1.06,.92)}}
 #say{position:absolute;right:12px;top:12px;max-width:62%;background:#fff;color:var(--deep);font-weight:900;font-size:14px;line-height:1.4;border-radius:14px;padding:8px 13px}
 #say.pop{animation:bam .3s cubic-bezier(.2,1.8,.4,1)}
@@ -151,6 +151,54 @@ button:disabled{cursor:default;opacity:.55}
 .opt button.on{--c:var(--pink);transform:translateY(5px);box-shadow:none}
 .opt button:disabled{background:var(--card);color:var(--sub);box-shadow:none;border:2px dashed #5f7fc4;opacity:1}
 .opt small{display:block;font-weight:500;font-size:12px}
+
+/* 黒タイツの冒険 */
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 10px;margin:8px 0}
+.map button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;font:400 22px/1 "Reggae One",sans-serif}
+.map button:disabled{background:color-mix(in srgb,var(--c) 26%,#0c2660);color:var(--sub);box-shadow:none;opacity:1}
+.map button:not(:disabled){animation:call 1.6s infinite;outline:4px solid #fff}
+.stat{background:var(--card);border-radius:14px;padding:12px 14px;margin:4px 0 12px;font-weight:900}
+.hud{position:absolute;inset:8px 10px auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.hud div{flex:1;background:#fff;color:var(--deep);border-radius:10px;padding:4px 9px 6px;font-size:12px;font-weight:900;line-height:1.5;white-space:nowrap}
+.hud div:empty{visibility:hidden}
+.hud span{float:right;font-variant-numeric:tabular-nums}
+.hud i{display:block;clear:both;height:9px;border-radius:9px;background:#cfd8ec;overflow:hidden}
+.hud u{display:block;height:100%;background:var(--h,#33b86a);transition:width .35s}
+#msg{min-height:84px;margin:12px 0 8px;padding:13px 16px;font-size:16px;white-space:pre-line}
+#cmd{display:grid;grid-template-columns:repeat(var(--n,1),1fr);gap:0 8px;min-height:112px;align-items:start;align-content:start}
+#cmd button{min-height:70px;padding:6px 4px;line-height:1.3}
+#cmd small{display:block;font-weight:500;font-size:12px}
+.gauge{position:relative;height:34px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#4cc9f5 0 28%,#ffd02e 28% 42%,#ff5a5f 42% 58%,#ffd02e 58% 72%,#4cc9f5 72%);margin:0 0 6px}
+.gauge i{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:#fff;border:2px solid var(--deep);border-radius:4px}
+#cmd .full{grid-column:1/-1}
+.act.lunge{animation:lunge .6s cubic-bezier(.4,0,.4,1)}
+@keyframes lunge{25%{transform:translateX(-22px) scale(.86,1.16)}55%{transform:translateX(118px) scale(1.25,.8)}}
+.act.elunge{animation:elunge .55s cubic-bezier(.4,0,.4,1)}
+@keyframes elunge{25%{transform:translateX(16px) scale(.92,1.08)}55%{transform:translateX(-120px) scale(1.15,.9)}}
+.act.hurt{animation:hurt .45s}
+@keyframes hurt{0%,40%,80%{filter:brightness(2.6)}20%,60%{transform:translateX(9px)}40%,80%{transform:translateX(-9px)}}
+.act.puff{animation:puff .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes puff{50%{transform:scale(1.25,1.12)}}
+.act.charge{animation:charge .22s linear infinite}
+@keyframes charge{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.act.gone{animation:gone .6s ease-in forwards}
+@keyframes gone{to{transform:translateY(-70px) rotate(200deg) scale(0);opacity:0}}
+.act.flat{animation:flat .7s ease-out forwards}
+@keyframes flat{to{transform:scale(1.2,.32)}}
+.act.come{animation:come .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes come{from{transform:translateX(220px)}}
+#bg.walk{animation:walk 1.5s linear}
+@keyframes walk{to{transform:translateX(-360px)}}
+.dmg{font:400 34px/1 "Reggae One",sans-serif!important;stroke:#fff;stroke-width:7;paint-order:stroke;text-anchor:middle;animation:dmg .9s ease-out forwards}
+@keyframes dmg{0%{transform:translateY(16px)}25%{transform:translateY(-14px)}75%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.machine{display:block;width:78%;margin:6px auto 10px;overflow:visible}
+.machine .knob{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.5,0,.4,1)}
+.machine .cap{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.machine .cap.out{animation:capout .8s cubic-bezier(.3,0,.6,1)}
+@keyframes capout{from{transform:translateY(-70px)}60%{transform:none}78%{transform:translateY(-22px)}}
+.machine .balls.mix{animation:charge .15s linear 6}
+.wear{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:0 8px}
+.wear button{padding:4px;font-size:13px;--c:#a9bfec}.wear button.on{--c:var(--pink);transform:translateY(5px);box-shadow:none}
 
 #toast{position:fixed;z-index:7;left:max(12px,calc(50vw - 198px));top:calc(env(safe-area-inset-top,0px) + 8px);width:min(334px,calc(100vw - 82px));background:var(--pink);color:var(--deep);border-radius:16px;padding:12px 18px;font-weight:900;box-shadow:0 5px 0 var(--deep);display:flex;gap:12px;align-items:center;animation:up .5s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 #toast svg{width:38px;height:38px;fill:var(--deep);flex:none}#toast small{display:block;font-weight:500}
@@ -216,6 +264,7 @@ function countUp(id,to){const el=document.getElementById(id);if(!el)return;if(ca
 /* ===== 記録 ===== */
 const fresh=()=>({name:"",got:[],on:[],pt:0,right:0});
 let S=fresh(),A,F,auth,db,ready=false;
+let BT=null,bgm=0; /* BT:いまの冒険（画面を出ると止まる） bgm:戦いの曲 */
 let cur=0,tab=0;const app=document.getElementById("app");
 const ymd=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format(new Date());
 const full=d=>{const[m,x]=d.split("/");return`2027-${m.padStart(2,"0")}-${x.padStart(2,"0")}`};
@@ -227,7 +276,7 @@ async function load(){const s=await F.getDoc(F.doc(db,"users",auth.currentUser.u
 
 /* ===== 部品 ===== */
 const b=(t,f,c="",off,col)=>`<button class="${c}" onclick="${f}" ${off?"disabled":""} ${col?`style="--c:${col}"`:""}>${t}</button>`;
-const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const show=h=>{BT=null;music(0);app.innerHTML=h;scrollTo(0,0)};
 const toHome=(c="quiet")=>b("ホーム画面に行く","home()",c);
 const ICON={
  rank:'<svg viewBox="0 0 46 46"><path d="M4 26h11v16H4zM17.500 14h11v28h-11zM31 31h11v11H31zM23 1l2.500 5 5.500.8-4 3.900 1 5.300-5-2.500-5 2.500 1-5.300-4-3.900 5.500-.8z"/></svg>',
@@ -326,7 +375,7 @@ async function rank(){const t=tab,f=["pt",null,"streak","right"][t],head=`<h1>�
 if(!f)return show(head+"<p>ゲームは準備中です</p>"+back);show(head+"<p>読み込み中…</p>"+back);
 try{const q=await F.getDocs(F.query(F.collection(db,"scores"),F.orderBy(f,"desc"),F.limit(10)));if(t!==tab)return;
 show(head+(q.docs.map((d,i)=>li(`${i+1}位　${esc(d.data().name)}`,Number(d.data()[f])+["pt","","日","問"][t],i,["#fdbd18","#d5dff2","#f0a26b"][i])).join("")||"<p>まだ記録がありません</p>")+back)}catch(e){show(head+"<p>読み込めませんでした</p>"+back)}}
-function game(){had=won();S.g=1;save();show(`<h1>ゲーム</h1>${b("黒タイツちゃん育成ゲーム","grow()","m")}<p class="s">ほかのゲームはこれから決めよう。</p>${toHome()}`);cheer()}
+function game(){had=won();S.g=1;save();show(`<h1>ゲーム</h1>${b("黒タイツちゃん育成ゲーム","grow()","m")}${b("黒タイツの冒険（試作）","adventure()","",false,"var(--green)")}<p class="s">ほかのゲームはこれから決めよう。</p>${toHome()}`);cheer()}
 
 /* ===== 黒タイツちゃん育成ゲーム =====
    累計ポイント(S.pt)で育つ。数字を変えるときは、この3つの表だけ直せばOK */
@@ -352,7 +401,7 @@ return`<clipPath id="tcc"><path d="${d}"/></clipPath><pattern id="knit" width="7
 <g clip-path="url(#tcc)"><rect x="100" y="${top-12}" width="260" height="330" fill="url(#knit)" opacity="${den<=30?.34:den<=60?.22:den>=200?.26:.1}"/><rect x="100" y="${top-14}" width="260" height="${band+14}" fill="#3b3b4b"/><path d="M100 ${top+band/2-3}H360" stroke="#5a5a70" stroke-width="${band+8}" stroke-dasharray="2 6"/></g>
 <g transform="translate(${c} ${y}) scale(${z})"><g class="lids"><ellipse cx="${-e}" cy="0" rx="7.500" ry="9.500" fill="#fff"/><ellipse cx="${e}" cy="0" rx="7.500" ry="9.500" fill="#fff"/><circle cx="${-e+1}" cy="1.500" r="5" fill="#15151d"/><circle cx="${e+1}" cy="1.500" r="5" fill="#15151d"/><circle cx="${-e+3}" cy="-1" r="1.800" fill="#fff"/><circle cx="${e+3}" cy="-1" r="1.800" fill="#fff"/></g>
 <ellipse cx="${-e-9}" cy="12" rx="5.500" ry="3.500" fill="#ff86c3"/><ellipse cx="${e+9}" cy="12" rx="5.500" ry="3.500" fill="#ff86c3"/><path d="M-5 9q5 7 10 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/></g>
-<g transform="translate(${c+(big?44:26)*wf} ${top+3}) rotate(12) scale(${st?1:.8})"><path d="M0 0C-20-17-22 15 0 0C20-17 22 15 0 0Z" fill="#fdbd18" stroke="#15151d" stroke-width="2.500" stroke-linejoin="round"/><circle r="4" fill="#ff5a5f"/></g>`}
+${(ITEM[k.item||0]||ITEM[0])[2]({x:c,y:top,h:(big?60:39)*wf,f:y,e,z})}`}
 const ruler=st=>`<rect x="8" y="66" width="106" height="334" rx="8" fill="#fff6cf"/>${GROW.map(([p,,t,y],i)=>`<rect x="8" y="${y-1.5}" width="${i<=st?106:14}" height="3" fill="${i<=st?COL[i]:"#c9b98a"}"/><text x="14" y="${y+16}" ${i<=st?"":'opacity=".55"'}>${t}</text><text x="108" y="${y+16}" text-anchor="end" ${i<=st?"":'opacity=".55"'}>${i===5?100:i?p-1:0}</text>`).join("")}`;
 function say(t){const e=document.getElementById("say");if(!e)return;e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
 function redraw(st,top){const e=document.querySelector("#tc .life");if(e)e.innerHTML=tights(st,top)}
@@ -386,6 +435,110 @@ if(calm.matches)return put(0);(function f(t){if(y0!==null||!g.isConnected)return
 else{act(["jump","sway","bounce"][n%3]);bell(NOTE[4+n%5]);tone(420,.02,.14,"sine",.25,840);const L=[...GROW[st][4],"チェックイン ありがとう！"];say(L[++n%L.length]);burst(...mid(g),8,["#ff86c3","#fff"],.5)}};
 g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up)}
 function view(){const all=S.got.length===D.length;show(`<h1>パズル ${S.got.length}/${D.length}</h1>${pz()}${S.got.length?'<p class="s">ピースをタップすると音が鳴るよ</p>':""}${toHome()}`);if(all)setTimeout(party,150)}
+
+/* ===== BGM（戦い用）：音のボタンで一緒に消える ===== */
+function music(on){clearInterval(bgm);bgm=0;if(!on)return;
+const R=[110,87.31,130.81,98],M=[[0,7,12,7,15,12,7,12],[4,7,12,7,16,12,7,4],[4,7,12,16,19,16,12,7],[2,7,11,14,11,7,14,11]],st=.205;let i=0,at=0;
+bgm=setInterval(()=>{if(!AC||AC.state!=="running"||!sound||document.hidden){at=0;return}
+if(at<AC.currentTime)at=AC.currentTime+.06;
+while(at<AC.currentTime+.35){const bar=Math.floor(i/8)%4,k=i%8,d=at-AC.currentTime,base=R[bar];tone(base*(k%2?2:1),d,.15,"triangle",.17);
+if((i>>5)%2||k%2===0)tone((bar===0?220:bar===1?174.61:bar===2?261.63:196)*2**(([0,2,4,7].includes(k)?M[bar][k]:M[bar][(k+3)%8]-12)/12),d,.17,"square",.035);
+if(k%4===2)hit(d,.03,.12,6000);at+=st;i++}},90)}
+
+/* ===== 着せかえ（ガチャの景品） ===== x:まんなか y:頭の上 h:頭のはば半分 f:顔の高さ e:目のはば z:顔の大きさ */
+const bow=c=>o=>`<g transform="translate(${o.x+o.h*.74} ${o.y+3}) rotate(12) scale(${o.z<1?.8:1.05})"><path d="M0 0C-20-17-22 15 0 0C20-17 22 15 0 0Z" fill="${c}" stroke="#15151d" stroke-width="2.500" stroke-linejoin="round"/><circle r="4" fill="#fff"/></g>`;
+const ITEM=[ /* 名前, 出やすさ, 絵 */
+ ["きいろリボン",0,bow("#fdbd18")],
+ ["あかいリボン",25,bow("#ff5a5f")],
+ ["そらいろリボン",25,bow("#38cdf5")],
+ ["おはな",20,o=>`<g transform="translate(${o.x-o.h*.7} ${o.y}) scale(${o.z<1?.8:1.1})">${[0,72,144,216,288].map(a=>`<circle r="7" cx="0" cy="-8" transform="rotate(${a})" fill="#ff86c3" stroke="#15151d" stroke-width="2"/>`).join("")}<circle r="5.500" fill="#ffd02e"/></g>`],
+ ["まるメガネ",15,o=>`<g transform="translate(${o.x} ${o.f}) scale(${o.z})" fill="none" stroke="#fdbd18" stroke-width="3"><circle cx="${-o.e}" r="13"/><circle cx="${o.e}" r="13"/><path d="M${-o.e+13} 0H${o.e-13}"/></g>`],
+ ["むぎわらぼうし",10,o=>`<g transform="translate(${o.x} ${o.y+3}) scale(${o.h/39})" stroke="#15151d" stroke-width="2.500"><path d="M-27 0C-27-40 27-40 27 0Z" fill="#ffd77a"/><path d="M-27-3H27V-11H-27Z" fill="#ff5a5f"/><ellipse rx="52" ry="8" fill="#ffd77a"/></g>`],
+ ["でんせつの王かん",5,o=>`<g transform="translate(${o.x} ${o.y}) scale(${o.h/39})"><path d="M-26 2L-31-28L-14-13L0-36L14-13L31-28L26 2Z" fill="#fdbd18" stroke="#15151d" stroke-width="2.500" stroke-linejoin="round"/><circle cy="-9" r="5" fill="#ff5a5f"/><circle cx="-15" cy="-6" r="3" fill="#38cdf5"/><circle cx="15" cy="-6" r="3" fill="#38cdf5"/></g>`]];
+const rp=()=>({lose:0,clear:0,tk:0,own:[0],...(S.r||{})}); /* S.r に冒険の記録を保存 */
+function keepR(o){S.r={...rp(),...o};save()}
+
+/* ===== 黒タイツの冒険（試作：ステージ1だけ） ===== */
+/* 育てた姿がそのまま強さになる */
+function hero(){const k=look(),st=stage(S.pt),t=st===5,d=t?k.d:80;
+return{max:30+st*6+(t&&k.w===2?6:0)+Math.min(15,rp().lose*3),def:d>=200?.75:d>=110?.87:1,dodge:d<=30?.2:d<=60?.1:0,crit:t&&k.w===1?.25:.07}}
+const FOE={ /* 体力, 攻撃の順番（数字=ダメージ, 0=ためる） */
+ kedama:{name:"けだまコロン",hp:28,seq:[6,7,0,14],hi:"けだまコロンが ころがってきた！",hit:"コロコロ たいあたり！",ko:"けだまコロンは ほどけて いなくなった！",wait:"まるまって 力をためている…！",
+  art:`<g>${Array.from({length:22},(_,i)=>`<path d="M0-40q6-12 1-20" transform="rotate(${i*16.4})" fill="none" stroke="#6b5fa8" stroke-width="5" stroke-linecap="round"/>`).join("")}<circle r="45" fill="#a598e0" stroke="#4b4088" stroke-width="4"/><path d="M-32-14q20 14 40-10M-20 28q22-12 46 0M-38 8q14 6 22 0M14-32q8 12 24 14" fill="none" stroke="#6b5fa8" stroke-width="4" stroke-linecap="round"/><circle cx="-15" cy="-2" r="8" fill="#fff"/><circle cx="13" cy="-2" r="8" fill="#fff"/><circle cx="-17" r="4.500" cy="-1" fill="#15151d"/><circle cx="11" cy="-1" r="4.500" fill="#15151d"/><path d="M-26-15l16 6M24-15l-16 6" stroke="#15151d" stroke-width="4" stroke-linecap="round"/><path d="M-10 17q9-8 18 0" fill="none" stroke="#15151d" stroke-width="3.500" stroke-linecap="round"/></g>`},
+ seiden:{name:"静電気バチバチ",hp:50,zap:1,seq:[8,0,19,8,9],hi:"ドアノブから 静電気バチバチが とびだした！",hit:"バチッ！と しびれる こうげき！",ko:"静電気バチバチは 空気に とけていった！",wait:"バチバチ… 電気をためている！ つぎは いたいぞ！",
+  art:`<g><path d="M0-74L15-38L46-60L38-24L76-20L46 4L66 36L30 28L22 64L0 36L-22 64L-30 28L-66 36L-46 4L-76-20L-38-24L-46-60L-15-38Z" fill="#ffd02e" stroke="#c26a00" stroke-width="5" stroke-linejoin="round"/><circle r="29" fill="#fff3b0"/><circle cx="-11" cy="-4" r="7" fill="#15151d"/><circle cx="11" cy="-4" r="7" fill="#15151d"/><circle cx="-9" cy="-6" r="2.500" fill="#fff"/><circle cx="13" cy="-6" r="2.500" fill="#fff"/><path d="M-23-18l17 7M23-18l-17 7" stroke="#15151d" stroke-width="4.500" stroke-linecap="round"/><path d="M-13 12l6 5 6-5 6 5 6-5" fill="none" stroke="#15151d" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g>`}};
+const TQ=[ /* クイズアタック用（チェックインのクイズとは別） 1つめが正解 */
+ ["デニールの数字が大きいタイツは？",["あつい","みじかい","うすい"]],
+ ["1デニールは、長さ9000mで何gの糸？",["1g","100g","1kg"]],
+ ["ストッキングとタイツの境目は、だいたいどのくらい？",["30デニール","3デニール","300デニール"]],
+ ["静電気が起きやすいのはどんな日？",["空気がかわいた日","雨の日","むし暑い日"]],
+ ["毛玉ができる主な原因は？",["こすれること","冷えること","日に当たること"]],
+ ["タイツを洗濯機で洗うとき、いたみにくくする道具は？",["洗濯ネット","アイロン","ものさし"]],
+ ["左右そろった靴下の数え方は？",["一足","一枚","一台"]],
+ ["タイツにもよく使われるナイロン。発明された国は？",["アメリカ","日本","ブラジル"]]];
+function adventure(){const h=hero(),r=rp();
+show(`<h1>黒タイツの冒険</h1><p>生徒総会の会場をめざして、校内を冒険しよう！</p><div class="stat">体力 ${h.max}　${h.def<1?"まもり◎":""}${h.dodge?"すばやさ◎":""}${h.crit>.1?"会心◎":""}<br><small class="s">育成ゲームで丈がのびるほど、体力がふえるよ</small></div>
+<div class="map">${D.map((d,i)=>b(i+1,"stage1()","",i>0,COL[i])).join("")}</div><p class="s">試作版：いま遊べるのはステージ1「昇降口」だけ${r.clear?`（クリア${r.clear}回）`:""}</p>
+${b("ステージ1に いく！","stage1()","m")}${b(`きせかえガチャ（のこり${r.tk}回）`,"gacha()","",false,"var(--pink)")}${b("ゲーム画面にもどる","game()","quiet")}`)}
+const never=new Promise(()=>{});
+const zz=async(T,ms)=>{await new Promise(r=>setTimeout(r,ms));if(BT!==T||!document.getElementById("msg"))return never};
+const tell=(T,t,ms=950)=>{document.getElementById("msg").textContent=t;return zz(T,ms)};
+const pose=(id,c)=>{const e=document.querySelector(`#${id} .act`);if(!e)return;e.setAttribute("class","act");void e.getBoundingClientRect();e.setAttribute("class","act "+c)};
+function ask(T,list){const c=document.getElementById("cmd");c.style.setProperty("--n",list.length);c.innerHTML=list.map(([t,s,col])=>`<button data-q style="--c:${col||"var(--gold)"}">${t}${s?`<small>${s}</small>`:""}</button>`).join("");
+return new Promise(r=>[...c.children].forEach((x,i)=>x.onclick=()=>{if(BT!==T)return;SE.tap();c.innerHTML="";r(i)}))}
+function hud(T){const f=(n,v,m)=>`${n}<span>${Math.max(0,v)}/${m}</span><i><u style="width:${Math.max(0,v/m*100)}%;--h:${v/m>.5?"#33b86a":v/m>.25?"#f0a020":"#ff5a5f"}"></u></i>`,put=(id,n,v,m)=>{const e=document.getElementById(id);if(!e.firstChild){e.innerHTML=f(n,v,m);return}e.querySelector("span").textContent=`${Math.max(0,v)}/${m}`;const u=e.querySelector("u");u.style.width=Math.max(0,v/m*100)+"%";u.style.setProperty("--h",v/m>.5?"#33b86a":v/m>.25?"#f0a020":"#ff5a5f")};
+put("hp1","黒タイツちゃん",T.hp,T.max);if(T.foe)put("hp2",T.foe.name,T.fhp,T.foe.hp);else document.getElementById("hp2").innerHTML=""}
+function num(x,y,t,c){const s=document.querySelector(".room svg"),e=document.createElementNS("http://www.w3.org/2000/svg","text");e.setAttribute("x",x);e.setAttribute("y",y);e.setAttribute("class","dmg");e.style.fill=c;e.textContent=t;s.append(e);setTimeout(()=>e.remove(),1000)}
+const locker=x=>`<g transform="translate(${x} 104)"><rect width="104" height="132" rx="5" fill="#2f9fd0" stroke="#0c2660" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<rect x="${8+i%3*31}" y="${8+Math.floor(i/3)*31}" width="26" height="25" rx="3" fill="${(i*7+x/120)%5<1?"#ffd02e":(i*5+x/120)%7<1?"#ff86c3":"#8fdcf7"}"/>`).join("")}</g>`;
+function field(){const st=stage(S.pt),s=st===5?.56:.66;
+show(`<h1>ステージ1 昇降口</h1><div class="room battle"><svg viewBox="0 0 360 300" role="img" aria-label="昇降口"><rect width="360" height="300" fill="#ffe2bd"/><g id="bg">${[8,128,248,368,488,608].map(locker).join("")}</g><rect y="236" width="360" height="64" fill="#8fe0a0"/><path d="M0 236H360" stroke="#0c2660" stroke-width="4"/><ellipse cx="88" cy="270" rx="50" ry="8" fill="#0c2660" opacity=".2"/><g id="pl"><g class="act"><g class="life"><g transform="translate(${88-235*s} ${270-400*s}) scale(${s})">${tights(st)}</g></g></g></g><g id="en"></g></svg><div class="hud"><div id="hp1"></div><div id="hp2"></div></div></div><p id="msg" class="q" role="status"></p><div id="cmd"></div>${b("ちずにもどる","adventure()","quiet")}`)}
+async function stage1(){const h=hero(),T={...h,hp:h.max};field();BT=T;hud(T);music(1);
+document.getElementById("msg").textContent="朝の昇降口。\n黒タイツちゃんの 冒険がはじまる！";await ask(T,[["すすむ"]]);await walk(T);
+if(!await fight(T,FOE.kedama))return lost(T);
+document.getElementById("msg").textContent="げた箱が ガタガタ ゆれている…\nあけてみる？";
+if(await ask(T,[["あける","なにか ありそう","var(--pink)"],["やめておく","先をいそぐ","var(--blue)"]])===0){if(Math.random()<.75){T.hp=Math.min(T.max,T.hp+18);SE.title();hud(T);num(88,120,"+18","#1f9a4d");await tell(T,"チョコを みつけた！\n体力が 18かいふく！",1500)}else{T.hp=Math.max(1,T.hp-4);SE.wrong();pose("pl","hurt");hud(T);num(88,120,"-4","#e0383e");await tell(T,"ホコリが ブワッ！ ゴホゴホ…\n体力が 4へった",1500)}}
+else{T.hp=Math.min(T.max,T.hp+8);hud(T);num(88,120,"+8","#1f9a4d");SE.lift();await tell(T,"ひといき ついた。\n体力が 8かいふく",1200)}
+await walk(T);if(!await fight(T,FOE.seiden))return lost(T);
+music(0);SE.finish();burst(innerWidth/2,innerHeight*.3,110);const r=rp();keepR({clear:r.clear+1,tk:r.tk+1});
+document.getElementById("msg").textContent="ステージ1 クリア！\nきせかえガチャが 1回ひけるよ";if(await ask(T,[["ガチャをひく！","","var(--pink)"],["ちずにもどる","","var(--blue)"]]))adventure();else gacha()}
+async function walk(T){const g=document.getElementById("bg");document.getElementById("msg").textContent="てくてく…";g.setAttribute("class","");void g.getBoundingClientRect();g.setAttribute("class","walk");for(let i=0;i<2;i++){pose("pl","bounce");for(let k=0;k<2;k++){tone(k?330:294,0,.06,"sine",.2);await zz(T,375)}}g.setAttribute("class","")}
+function lost(T){music(0);pose("pl","flat");tone(392,0,.25,"triangle",.3,330);tone(294,.28,.6,"triangle",.3,147);keepR({lose:rp().lose+1});
+document.getElementById("msg").textContent="へなへな〜… まけちゃった。\n"+(rp().lose<=5?"くやしさパワーで 体力アップ！":"ガードを うまく つかってみよう！");ask(T,[["もういちど！"],["ちずにもどる","","var(--blue)"]]).then(i=>i?adventure():stage1())}
+async function fight(T,F){T.foe=F;T.fhp=F.hp;T.up=1;let n=0,guard=false;document.getElementById("hp2").innerHTML="";
+document.getElementById("en").innerHTML=`<g transform="translate(268 ${F.zap?186:208})"><g class="act come"><g class="life">${F.art}</g></g></g>`;hud(T);hit(0,.2,.5,900);tone(200,0,.3,"square",.1,600);await tell(T,F.hi,1300);
+for(;;){const big=F.seq[(n+F.seq.length-1)%F.seq.length]===0&&n>0;guard=false;
+document.getElementById("msg").textContent=(big?"大きいのが くる！ ":"")+"どうする？"+(T.up>1?"\n（ちからが たまっている）":"");
+const c=await ask(T,[["びよーん","タイミング勝負","var(--pink)"],["ガード","まもる＋ためる","var(--blue)"],["クイズ","正解で強い","var(--gold)"]]);let dmg=0;
+if(c===0){const q=await gauge(T),cr=Math.random()<T.crit;dmg=Math.round((5+q*8+Math.random()*2)*T.up*(cr?1.5:1));T.up=1;pose("pl","lunge");tone(240,0,.28,"triangle",.35,720);await tell(T,cr?"会心の びよーん！！":q>.85?"ナイス！ とくだい びよーん！":q>.45?"びよーん！":"ちょっと よわい びよーん…",330)}
+else if(c===1){guard=true;T.up=1.6;const v=Math.min(5,T.max-T.hp);T.hp+=v;pose("pl","puff");tone(300,0,.25,"sine",.35,500);hud(T);if(v)num(88,120,"+"+v,"#1f9a4d");await tell(T,"もこもこガード！\nつぎの こうげきが つよくなる",1050)}
+else{if(!T.qs||!T.qs.length)T.qs=[...TQ].sort(()=>Math.random()-.5);const[t,a]=T.qs.pop(),o=[0,1,2].sort(()=>Math.random()-.5);document.getElementById("msg").textContent="Q. "+t;const p=o[await ask(T,o.map((k,i)=>[a[k],"",["#ff7a7a","#4cc9f5","#6fdc6b"][i]]))];
+if(p===0){SE.right();dmg=Math.round((15+Math.random()*3)*T.up);T.up=1;await tell(T,"せいかい！ クイズアタック！！",550);pose("pl","lunge");await zz(T,330)}else{SE.wrong();await tell(T,`ざんねん！ 正解は「${a[0]}」`,1500)}}
+if(dmg){T.fhp-=dmg;hit(0,.09,.9,700);tone(160,0,.14,"square",.16,60);pose("en","hurt");num(268,130,dmg,"#e0383e");hud(T);const[x,y]=mid(document.querySelector("#en .act"));burst(x,y,dmg>14?26:12,["#ffd02e","#fff","#ff86c3"],.7);await zz(T,850)}
+if(T.fhp<=0){pose("en","gone");SE.title();await tell(T,F.ko,1300);document.getElementById("en").innerHTML="";T.foe=null;hud(T);return true}
+const m=F.seq[n++%F.seq.length];
+if(!m){pose("en","charge");F.zap?tone(90,0,.7,"sawtooth",.09,260):tone(120,0,.6,"triangle",.3,240);await tell(T,F.name+"は\n"+F.wait,1400);continue}
+pose("en","elunge");await tell(T,F.name+"の\n"+F.hit,300);
+if(Math.random()<T.dodge){pose("pl","jump");SE.lift();num(88,120,"ひらり","#2a6fd0");await tell(T,"かるがる よけた！",950);continue}
+const v=Math.max(1,Math.round((m+Math.random()*2-1)*T.def*(guard?.35:1)));T.hp-=v;if(F.zap){hit(0,.16,.7,3800);tone(1200,0,.16,"sawtooth",.1,90)}else hit(0,.1,.9,350);pose("pl","hurt");num(88,120,v,"#e0383e");hud(T);if(navigator.vibrate)try{navigator.vibrate(m>12?80:30)}catch(e){}
+await tell(T,guard?`もこもこで うけとめた！\n${v}ダメージ`:`${v}ダメージを うけた！`,1000);if(T.hp<=0)return false}}
+/* 赤いところで止めるほど強い */
+function gauge(T){const c=document.getElementById("cmd");document.getElementById("msg").textContent="赤いところで はなせ！";c.innerHTML=`<div class="full"><div class="gauge"><i></i></div><button data-q id="go" style="--c:var(--pink);min-height:56px;font-size:19px">はなす！</button></div>`;const i=c.querySelector("i"),t0=performance.now();let p=0;
+return new Promise(r=>{(function f(t){if(!i.isConnected)return;p=Math.sin(Math.max(0,t-t0)/330-1.57);i.style.left=50+p*49+"%";requestAnimationFrame(f)})(t0);const go=c.querySelector("#go");go.onclick=()=>{if(BT!==T)return;const q=Math.max(0,1-Math.abs(p)*1.05);c.innerHTML="";r(q>.82?1:q)};go.focus({preventScroll:true})})}
+
+/* ===== 着せかえガチャ ===== */
+let spinning=false;
+function gacha(){const r=rp(),k=look();spinning=false;
+show(`<h1>きせかえガチャ</h1><svg class="machine" viewBox="0 0 260 300" role="img" aria-label="ガチャの機械"><rect x="22" y="22" width="216" height="150" rx="34" fill="#dff6ff" stroke="#0c2660" stroke-width="6"/><g class="balls">${[[58,146],[96,150],[134,146],[172,150],[206,144],[74,114],[114,116],[153,113],[192,114],[96,84],[136,82],[172,84]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*50})"><circle r="19" fill="#fff" stroke="#0c2660" stroke-width="3"/><path d="M-19 0A19 19 0 0119 0Z" fill="${COL[i]}" stroke="#0c2660" stroke-width="3"/></g>`).join("")}</g><rect x="14" y="166" width="232" height="126" rx="20" fill="#ff5a5f" stroke="#0c2660" stroke-width="6"/><g class="knob"><circle cx="84" cy="228" r="34" fill="#fff" stroke="#0c2660" stroke-width="5"/><rect x="54" y="219" width="60" height="18" rx="9" fill="#fdbd18" stroke="#0c2660" stroke-width="4"/></g><rect x="148" y="200" width="76" height="70" rx="14" fill="#0c2660"/><g id="cap"></g></svg><p id="gm" class="q" role="status" style="text-align:center">${r.tk?"ハンドルを まわそう！":"冒険で ステージをクリアすると ひけるよ"}</p><div id="gb">${b(`まわす！（のこり${r.tk}回）`,"spin()","m",!r.tk)}</div>
+<div class="opt"><b>もっている きせかえ（${r.own.length}/${ITEM.length}）</b></div><div class="wear">${ITEM.map((x,i)=>r.own.includes(i)?b(x[0],`putOn(${i})`,(k.item||0)===i?"on":""):b("？？？","","",true)).join("")}</div>${b("冒険にもどる","adventure()","quiet")}`)}
+function putOn(i){keep({item:i});SE.title();const y=scrollY;gacha();scrollTo(0,y);document.getElementById("gm").textContent=`${ITEM[i][0]}を つけたよ！`}
+function spin(){const r=rp();if(!r.tk||spinning)return;spinning=true;
+const no=ITEM.map((x,i)=>i).filter(i=>i&&!r.own.includes(i)),pool=no.length?no:ITEM.map((x,i)=>i).slice(1);let w=Math.random()*pool.reduce((s,i)=>s+ITEM[i][1],0),g=pool[0];for(const i of pool){g=i;if((w-=ITEM[i][1])<0)break}
+keepR({tk:r.tk-1,own:[...new Set([...r.own,g])]});document.getElementById("gb").innerHTML="";document.getElementById("gm").textContent="ガチャ ガチャ…";
+document.querySelector(".knob").style.transform="rotate(360deg)";document.querySelector(".balls").classList.add("mix");for(let i=0;i<7;i++)hit(i*.12,.03,.7,1500);
+setTimeout(()=>{const c=document.getElementById("cap");if(!c)return;c.innerHTML=`<g class="cap out" onclick="popCap(${g})"><circle cx="186" cy="240" r="25" fill="#fff" stroke="#0c2660" stroke-width="4"/><path d="M161 240A25 25 0 01211 240Z" fill="${COL[g*2]}" stroke="#0c2660" stroke-width="4"/></g>`;hit(.45,.06,.8,500);tone(180,.45,.12,"sine",.4,90);
+document.getElementById("gm").textContent="ポコン！ カプセルが 出てきた";document.getElementById("gb").innerHTML=`<button class="m" onclick="popCap(${g})">カプセルを あける</button>`},950)}
+function popCap(g){keep({item:g});const st=stage(S.pt),rare=ITEM[g][1]<=10,top=GROW[st][3]-60;show(`<h1>${ITEM[g][0]}！</h1><p class="msg">${rare?"レアな きせかえが 出た！":"あたらしい きせかえだ！"}</p><div class="room"><svg viewBox="120 ${Math.max(0,top)} 230 ${425-Math.max(0,top)}" style="max-height:52vh" role="img" aria-label="${ITEM[g][0]}をつけた黒タイツちゃん"><rect x="-200" width="900" height="440" fill="${rare?"#ffd02e":"#a9e4ff"}"/><g id="tc"><g class="act jump"><g class="life">${tights(st)}</g></g></g></svg></div><p>黒タイツちゃんに つけたよ。育成ゲームでも この姿になるよ。</p>${b("もういちど 冒険する","stage1()","m")}${b("ガチャ画面にもどる","gacha()","",false,"var(--pink)")}${b("ちずにもどる","adventure()","quiet")}`);
+SE.finish();burst(innerWidth/2,innerHeight*.4,rare?150:80)}
 
 /* ===== 称号 ===== */
 function titles(){const m=best();
