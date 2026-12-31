@@ -124,6 +124,34 @@ button:disabled{cursor:default;opacity:.55}
 .li{animation:slide .35s ease-out both;animation-delay:calc(min(var(--i),9)*45ms)}
 @keyframes slide{from{transform:translateX(36px);opacity:0}}
 
+/* 黒タイツちゃん */
+.room{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--deep);background:#a9e4ff;touch-action:pan-y}
+.room>svg{display:block;width:100%;user-select:none;-webkit-user-select:none}
+.room text{font:900 12.5px "Zen Maru Gothic",sans-serif;fill:var(--deep)}
+#tc{cursor:grab;touch-action:none}
+#tc .life{transform-box:fill-box;transform-origin:50% 100%;animation:life 2.2s ease-in-out infinite}
+@keyframes life{50%{transform:scale(1.025,.965)}}
+#tc .lids{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+#tc .act{transform-box:fill-box;transform-origin:50% 100%}
+#tc .jump{animation:jump .7s cubic-bezier(.3,0,.5,1)}
+@keyframes jump{15%{transform:scale(1.12,.8)}45%{transform:translateY(-46px) scale(.93,1.08)}78%{transform:scale(1.1,.86)}}
+#tc .sway{animation:sway .8s ease-in-out}
+@keyframes sway{25%{transform:rotate(-11deg)}60%{transform:rotate(10deg)}}
+#tc .bounce{animation:bounce .8s ease-in-out}
+@keyframes bounce{20%,60%{transform:translateY(-18px)}40%,80%{transform:scale(1.06,.92)}}
+#say{position:absolute;right:12px;top:12px;max-width:62%;background:#fff;color:var(--deep);font-weight:900;font-size:14px;line-height:1.4;border-radius:14px;padding:8px 13px}
+#say.pop{animation:bam .3s cubic-bezier(.2,1.8,.4,1)}
+.now2{font:400 24px/1.3 "Reggae One","Zen Maru Gothic",sans-serif;margin:16px 0 2px}
+.bar{height:20px;border-radius:99px;background:var(--card);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .7s cubic-bezier(.2,1,.4,1)}
+.opt{margin:12px 0 0}.opt>b{display:block}
+.opt>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px 8px}
+.opt button{padding:4px 6px;font-size:14px;line-height:1.3;--c:#a9bfec}
+.opt button.on{--c:var(--pink);transform:translateY(5px);box-shadow:none}
+.opt button:disabled{background:var(--card);color:var(--sub);box-shadow:none;border:2px dashed #5f7fc4;opacity:1}
+.opt small{display:block;font-weight:500;font-size:12px}
+
 #toast{position:fixed;z-index:7;left:max(12px,calc(50vw - 198px));top:calc(env(safe-area-inset-top,0px) + 8px);width:min(334px,calc(100vw - 82px));background:var(--pink);color:var(--deep);border-radius:16px;padding:12px 18px;font-weight:900;box-shadow:0 5px 0 var(--deep);display:flex;gap:12px;align-items:center;animation:up .5s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 #toast svg{width:38px;height:38px;fill:var(--deep);flex:none}#toast small{display:block;font-weight:500}
 @keyframes up{from{transform:translateY(-140px)}}
@@ -298,7 +326,65 @@ async function rank(){const t=tab,f=["pt",null,"streak","right"][t],head=`<h1>�
 if(!f)return show(head+"<p>ゲームは準備中です</p>"+back);show(head+"<p>読み込み中…</p>"+back);
 try{const q=await F.getDocs(F.query(F.collection(db,"scores"),F.orderBy(f,"desc"),F.limit(10)));if(t!==tab)return;
 show(head+(q.docs.map((d,i)=>li(`${i+1}位　${esc(d.data().name)}`,Number(d.data()[f])+["pt","","日","問"][t],i,["#fdbd18","#d5dff2","#f0a26b"][i])).join("")||"<p>まだ記録がありません</p>")+back)}catch(e){show(head+"<p>読み込めませんでした</p>"+back)}}
-function game(){had=won();S.g=1;save();show(`<h1>ゲーム</h1>${b("黒タイツちゃん育成ゲーム（準備中）","","",true,"var(--green)")}<p class="s">ほかのゲームはこれから決めよう。</p>${toHome()}`);cheer()}
+function game(){had=won();S.g=1;save();show(`<h1>ゲーム</h1>${b("黒タイツちゃん育成ゲーム","grow()","m")}<p class="s">ほかのゲームはこれから決めよう。</p>${toHome()}`);cheer()}
+
+/* ===== 黒タイツちゃん育成ゲーム =====
+   累計ポイント(S.pt)で育つ。数字を変えるときは、この3つの表だけ直せばOK */
+const GROW=[ /* 必要ポイント, 名前, ものさしの文字, 丈の上端(小さいほど背が高い), セリフ */
+ [0,"ちび靴下","ちび",345,["うまれたて！","まだ ちいさいけど よろしくね","チェックインすると のびるよ"]],
+ [11,"くるぶし丈","くるぶし",318,["くるぶしまで のびた！","もっと のびたいな"]],
+ [21,"ふくらはぎ丈","ふくらはぎ",284,["いいかんじに のびてきた","クイズも とくいになりたい"]],
+ [36,"ひざ下丈","ひざ下",240,["ひざ下まで きたよ！","ハイソックスって よんでね"]],
+ [61,"ひざ上丈","ひざ上",186,["ひざを こえた！","タイツまで あとすこし…！"]],
+ [100,"黒タイツ","タイツ",92,["ついに 黒タイツに なった！","2本足で 歩けるよ","生徒総会 いっしょに行こうね"]]];
+const DEN=[[100,80,.88,"ふつう"],[100,60,.76,"すこしうすめ"],[130,110,.97,"しっかり"],[200,30,.56,"うすめ"],[250,200,1,"もこもこ"]]; /* 必要ポイント, デニール, 濃さ, 説明 */
+const WID=[[100,"ふつう",1],[160,"ほそめ",.8],[160,"ふとめ",1.22]]; /* 必要ポイント, 名前, 太さ */
+const stage=p=>GROW.reduce((a,g,i)=>p>=g[0]?i:a,0);
+const look=()=>({s:0,d:80,w:0,...(S.k||{})}); /* S.k に見た目を保存（s:前に見たときの段階） */
+function sock(st,top,wf){const g=400,c=235;
+if(st<5){const l=c-39*wf,r=c+39*wf;return`M${l} ${top}Q${c} ${top-9} ${r} ${top}L${r} ${g-42}C${r+6} ${g-40} ${r+48} ${g-44} ${r+50} ${g-18}C${r+51} ${g} ${r+38} ${g} ${r+26} ${g}L${l+16} ${g}C${l-8} ${g} ${l-7} ${g-22} ${l} ${g-38}Z`}
+const w=60*wf,h=74*wf,f=56*wf+4,side=k=>{const x=v=>c+k*v;return{a:`C${x(h*1.06)} ${top+60} ${x(h)} ${top+130} ${x(f)} ${g-40}C${x(f+32)} ${g-40} ${x(f+36)} ${g} ${x(f+14)} ${g}L${x(20)} ${g}C${x(8)} ${g} ${x(10)} ${g-20} ${x(9)} 268`}};
+/* 左側は右側を逆にたどる */
+return`M${c-w} ${top}Q${c} ${top-10} ${c+w} ${top}${side(1).a}Q${c} 250 ${c-9} 268C${c-10} ${g-20} ${c-8} ${g} ${c-20} ${g}L${c-f-14} ${g}C${c-f-36} ${g} ${c-f-32} ${g-40} ${c-f} ${g-40}C${c-h} ${top+130} ${c-h*1.06} ${top+60} ${c-w} ${top}Z`}
+function tights(st,top=GROW[st][3]){const k=look(),big=st===5,wf=big?WID[k.w][2]:1,[,den,dark]=big?DEN.find(d=>d[1]===k.d)||DEN[0]:[0,80,.95],d=sock(st,top,wf),c=235,z=big?1.25:st?1:.82,y=top+(big?66:st?40:27),e=(big?21:16)*Math.min(wf,1.1),band=st?15:9;
+return`<clipPath id="tcc"><path d="${d}"/></clipPath><pattern id="knit" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0l3.500 4L7 0" fill="none" stroke="#fff" stroke-width="1"/></pattern>
+<path d="${d}" fill="#15151d" fill-opacity="${dark}" stroke="#15151d" stroke-width="${den>=200?9:4}" stroke-linejoin="round" ${den>=200?'stroke-dasharray="1 7" stroke-linecap="round"':""}/>
+<g clip-path="url(#tcc)"><rect x="100" y="${top-12}" width="260" height="330" fill="url(#knit)" opacity="${den<=30?.34:den<=60?.22:den>=200?.26:.1}"/><rect x="100" y="${top-14}" width="260" height="${band+14}" fill="#3b3b4b"/><path d="M100 ${top+band/2-3}H360" stroke="#5a5a70" stroke-width="${band+8}" stroke-dasharray="2 6"/></g>
+<g transform="translate(${c} ${y}) scale(${z})"><g class="lids"><ellipse cx="${-e}" cy="0" rx="7.500" ry="9.500" fill="#fff"/><ellipse cx="${e}" cy="0" rx="7.500" ry="9.500" fill="#fff"/><circle cx="${-e+1}" cy="1.500" r="5" fill="#15151d"/><circle cx="${e+1}" cy="1.500" r="5" fill="#15151d"/><circle cx="${-e+3}" cy="-1" r="1.800" fill="#fff"/><circle cx="${e+3}" cy="-1" r="1.800" fill="#fff"/></g>
+<ellipse cx="${-e-9}" cy="12" rx="5.500" ry="3.500" fill="#ff86c3"/><ellipse cx="${e+9}" cy="12" rx="5.500" ry="3.500" fill="#ff86c3"/><path d="M-5 9q5 7 10 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/></g>
+<g transform="translate(${c+(big?44:26)*wf} ${top+3}) rotate(12) scale(${st?1:.8})"><path d="M0 0C-20-17-22 15 0 0C20-17 22 15 0 0Z" fill="#fdbd18" stroke="#15151d" stroke-width="2.500" stroke-linejoin="round"/><circle r="4" fill="#ff5a5f"/></g>`}
+const ruler=st=>`<rect x="8" y="66" width="106" height="334" rx="8" fill="#fff6cf"/>${GROW.map(([p,,t,y],i)=>`<rect x="8" y="${y-1.5}" width="${i<=st?106:14}" height="3" fill="${i<=st?COL[i]:"#c9b98a"}"/><text x="14" y="${y+16}" ${i<=st?"":'opacity=".55"'}>${t}</text><text x="108" y="${y+16}" text-anchor="end" ${i<=st?"":'opacity=".55"'}>${i===5?100:i?p-1:0}</text>`).join("")}`;
+function say(t){const e=document.getElementById("say");if(!e)return;e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+function redraw(st,top){const e=document.querySelector("#tc .life");if(e)e.innerHTML=tights(st,top)}
+function grow(){const k=look(),st=stage(S.pt),from=Math.min(k.s,st),nx=GROW[st+1],lo=GROW[st][0],
+ more=[...DEN.map(d=>[d[0],d[1]+"デニール"]),[160,"太さ"]].filter(x=>x[0]>S.pt).sort((x,y)=>x[0]-y[0])[0],
+ goal=nx?nx[0]:more?more[0]:0;
+const start=nx?lo:[100,130,160,200,250].filter(p=>p<=S.pt).pop(),pc=goal?Math.min(100,(S.pt-start)/(goal-start)*100):100;
+const opt=(t,l)=>`<div class="opt"><b>${t}</b><div>${l.join("")}</div></div>`,lock=p=>`<small>${p}ptで解放</small>`;
+show(`<h1>黒タイツちゃん</h1><div class="room"><svg viewBox="0 0 360 440" role="img" aria-label="黒タイツちゃん：${GROW[st][1]}"><rect y="372" width="360" height="68" fill="#ffd02e"/><path d="M0 372H360" stroke="#0c2660" stroke-width="4"/>${ruler(st)}<ellipse cx="240" cy="402" rx="${st===5?92:66}" ry="9" fill="#0c2660" opacity=".22"/><g id="tc"><g class="act"><g class="life"></g></g></g><text x="235" y="428" text-anchor="middle">タップ、または上にひっぱってみて</text></svg><div id="say" role="status">${GROW[st][4][0]}</div></div>
+<p class="now2">${GROW[st][1]}</p><div class="bar" role="img" aria-label="つぎまでの進みぐあい"><i style="width:${pc}%"></i></div><p style="margin:0;font-weight:900">いま ${S.pt}pt${nx?`　あと${nx[0]-S.pt}ptで「${nx[1]}」`:more?`　あと${more[0]-S.pt}ptで「${more[1]}」解放`:"　ぜんぶ解放したよ！"}</p>
+${st===5?opt("デニール",[...DEN].sort((x,y)=>x[1]-y[1]).map(([p,d,,t])=>S.pt>=p?`<button data-q class="${k.d===d?"on":""}" onclick="wear('d',${d})">${d}<small>${t}</small></button>`:`<button disabled>${d}${lock(p)}</button>`))+opt("太さ",[1,0,2].map(i=>{const[p,t]=WID[i];return S.pt>=p?`<button data-q class="${k.w===i?"on":""}" onclick="wear('w',${i})">${t}</button>`:`<button disabled>${t}${lock(p)}</button>`})):'<p class="s">100ptで黒タイツになると、デニールや太さを変えられるよ</p>'}
+${b("チェックインしてポイントをためる","dates()","m")}${b("ゲーム画面にもどる","game()","quiet")}`);
+redraw(from);touch();if(st>from)setTimeout(()=>evolve(from,st),650);else if(!S.k)keep({s:st})}
+function keep(o){S.k={...look(),...o};save()}
+function wear(k,v){keep({[k]:v});const y=scrollY;grow();scrollTo(0,y);act("bounce");SE.note(k==="d"?[30,60,80,110,200].indexOf(v)+3:v+6);say(k==="d"?`${v}デニールに きがえたよ`:["いつもの 太さ！","ほそめに なった！","ふとめに なった！"][v])}
+function act(c){const e=document.querySelector("#tc .act");if(!e)return;e.setAttribute("class","act");void e.getBoundingClientRect();e.setAttribute("class","act "+c)}
+/* 前に見たときより育っていたら、のびるところを見せる */
+function evolve(from,to){const room=document.querySelector(".room");if(!room)return;keep({s:to});const a=GROW[from][3],end=Math.min(to,4),z=GROW[end][3],t0=performance.now(),ms=calm.matches?1:300+(a-z)*7;
+const finale=()=>{if(!room.isConnected)return;redraw(to);act("jump");say(GROW[to][4][0]);const[x,y]=mid(document.getElementById("tc"));burst(x,y,to===5?110:50);to===5?SE.finish():SE.title()};
+if(a>z)tone(180,0,ms/1000,"triangle",.3,720);
+(function f(t){if(!room.isConnected)return;const p=Math.min(1,Math.max(0,t-t0)/ms),q=p<.5?2*p*p:1-(2-2*p)**2/2;redraw(end,a+(z-a)*q);if(p<1)requestAnimationFrame(f);else if(to===5&&!calm.matches){say("…！？");act("sway");setTimeout(finale,850)}else finale()})(t0)}
+/* さわる：タップで反応、上にひっぱると伸びて、はなすと戻る */
+function touch(){const g=document.getElementById("tc"),svg=g.ownerSVGElement;let y0=null,amt=0,moved=false,n=0;
+const put=v=>{amt=v;g.setAttribute("transform",`translate(235 400) scale(${1-v*.28} ${1+v}) translate(-235 -400)`)};
+g.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+g.addEventListener("pointerdown",e=>{y0=e.clientY;moved=false;try{g.setPointerCapture(e.pointerId)}catch(_){}wake()});
+g.addEventListener("pointermove",e=>{if(y0===null)return;const d=(y0-e.clientY)/svg.clientWidth*2;if(Math.abs(d)>.04)moved=true;if(moved)put(Math.max(-.3,Math.min(.45,d*.6)))});
+const up=()=>{if(y0===null)return;y0=null;const st=stage(S.pt);
+if(moved){const v=amt,t0=performance.now();if(v>.08){tone(700,0,.35,"triangle",.35,160);tone(300,.3,.12,"sine",.3,420);say(["びよーん！","のびるー！","あはは！"][n++%3])}else SE.back();
+if(calm.matches)return put(0);(function f(t){if(y0!==null||!g.isConnected)return;const p=Math.max(0,t-t0)/900;if(p>=1)return put(0);put(v*Math.exp(-4.500*p)*Math.cos(p*26));requestAnimationFrame(f)})(t0)}
+else{act(["jump","sway","bounce"][n%3]);bell(NOTE[4+n%5]);tone(420,.02,.14,"sine",.25,840);const L=[...GROW[st][4],"チェックイン ありがとう！"];say(L[++n%L.length]);burst(...mid(g),8,["#ff86c3","#fff"],.5)}};
+g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up)}
 function view(){const all=S.got.length===D.length;show(`<h1>パズル ${S.got.length}/${D.length}</h1>${pz()}${S.got.length?'<p class="s">ピースをタップすると音が鳴るよ</p>':""}${toHome()}`);if(all)setTimeout(party,150)}
 
 /* ===== 称号 ===== */
